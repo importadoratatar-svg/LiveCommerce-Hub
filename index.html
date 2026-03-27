@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Importadora | Vendedores</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="logo">LIVE IMPORTADORA</div>
+      <nav class="topnav">
+        <a href="#categorias">Categorías</a>
+        <a href="#vendedores">Vendedores</a>
+        <a href="login.html" class="nav-btn">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content single-column">
+      <div class="hero-text">
+        <h1>Encuentra vendedores por categoría y contacta directamente</h1>
+        <p>
+          Plataforma para visualizar vendedores de ropa, peluches, carteras y menaje.
+          Filtra por categoría, busca por ciudad o nombre y revisa sus datos de contacto.
+        </p>
+        <div class="hero-actions">
+          <input type="text" id="searchInput" placeholder="Buscar vendedor, ciudad o categoría..." />
+          <select id="categoryFilter">
+            <option value="all">Todas las categorías</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Carteras">Carteras</option>
+            <option value="Menaje">Menaje</option>
+            <option value="Peluches">Peluches</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="categorias" class="categories">
+      <div class="section-header">
+        <h2>Categorías</h2>
+        <span>Explora por tipo de producto</span>
+      </div>
+
+      <div class="category-grid">
+        <button class="category-card" data-category="Ropa">
+          <span class="category-icon">👕</span><span>Ropa</span>
+        </button>
+        <button class="category-card" data-category="Carteras">
+          <span class="category-icon">👜</span><span>Carteras</span>
+        </button>
+        <button class="category-card" data-category="Menaje">
+          <span class="category-icon">🏠</span><span>Menaje</span>
+        </button>
+        <button class="category-card" data-category="Peluches">
+          <span class="category-icon">🧸</span><span>Peluches</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="vendedores" class="vendors-section">
+      <div class="section-header">
+        <h2>Todos los vendedores</h2>
+        <span id="resultsCount">0 vendedores</span>
+      </div>
+      <div id="vendorsGrid" class="vendors-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <strong>LIVE IMPORTADORA</strong>
+        <p>Red de vendedores y comercio digital</p>
+      </div>
+      <div>
+        <p>© 2026 Importadora</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

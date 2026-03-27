@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin | Live Importadora</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="logo">PANEL ADMIN</div>
+      <nav class="topnav">
+        <a href="index.html">Ver sitio</a>
+        <a href="login.html">Login</a>
+        <button id="logoutBtn" class="nav-btn">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="admin-panel visible-page">
+      <div class="section-header">
+        <h2>Panel de administrador</h2>
+        <span>Agregar, editar y gestionar vendedores</span>
+      </div>
+
+      <div class="admin-grid">
+        <form id="vendorForm" class="admin-card">
+          <h3 id="formTitle">Agregar nuevo vendedor</h3>
+
+          <input type="hidden" id="editId" />
+
+          <div class="form-grid">
+            <input type="text" id="name" placeholder="Nombre del vendedor" required />
+
+            <select id="adminCategory" required>
+              <option value="">Seleccione categoría</option>
+              <option value="Ropa">Ropa</option>
+              <option value="Carteras">Carteras</option>
+              <option value="Menaje">Menaje</option>
+              <option value="Peluches">Peluches</option>
+            </select>
+
+            <input type="text" id="city" placeholder="Ciudad" required />
+            <input type="text" id="schedule" placeholder="Horario" required />
+
+            <input type="url" id="whatsapp" placeholder="Link WhatsApp (https://wa.me/...)" required />
+            <input type="url" id="tiktok" placeholder="Link TikTok" required />
+          </div>
+
+          <div class="image-upload-block">
+            <label for="imageFile" class="file-label">Subir imagen desde archivo</label>
+            <input type="file" id="imageFile" accept="image/*" />
+
+            <div class="or-divider">o</div>
+
+            <input type="url" id="image" placeholder="URL de imagen (opcional si sube archivo)" />
+
+            <div class="image-preview-wrap">
+              <img id="imagePreview" class="image-preview hidden" alt="Vista previa" />
+            </div>
+          </div>
+
+          <textarea id="description" placeholder="Descripción del vendedor" required></textarea>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary form-btn" id="submitBtn">Guardar vendedor</button>
+            <button type="button" class="btn-secondary form-btn hidden" id="cancelEditBtn">Cancelar edición</button>
+          </div>
+        </form>
+
+        <div class="admin-card">
+          <h3>Información</h3>
+          <p>Desde aquí puede agregar, editar, listar, ordenar y eliminar registros.</p>
+
+          <div class="sort-box">
+            <label for="sortCategory">Ordenar vendedores por categoría</label>
+            <select id="sortCategory">
+              <option value="all">Todas las categorías</option>
+              <option value="Ropa">Ropa</option>
+              <option value="Carteras">Carteras</option>
+              <option value="Menaje">Menaje</option>
+              <option value="Peluches">Peluches</option>
+            </select>
+          </div>
+
+          <p class="admin-note">Los datos se guardan en Supabase.</p>
+        </div>
+      </div>
+
+      <div class="admin-card records-card">
+        <div class="section-header">
+          <h3>Registros guardados</h3>
+          <span id="adminCount">0 registros</span>
+        </div>
+        <div id="adminRecords" class="admin-records"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
